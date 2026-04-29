@@ -1,0 +1,11 @@
+data/raw/
+data/processed/
+data/exported_csv/
+data/*.npy
+cpp/output/**/*.csv
+cpp/build/
+results/metrics/*.joblib
+__pycache__/
+.venv/
+.DS_Store
+*.pyc

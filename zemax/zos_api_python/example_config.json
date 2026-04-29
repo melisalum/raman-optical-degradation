@@ -1,0 +1,8 @@
+{
+  "opticstudio_install_dir": "C:/Program Files/Ansys Zemax OpticStudio 2026 R1.00",
+  "zemax_file_path": "C:/path/to/model.zos",
+  "output_csv": "../exported_metrics/zemax_optical_metrics.csv",
+  "defocus_values_mm": [-1.0, -0.5, 0.0, 0.5, 1.0],
+  "field_number": 1,
+  "wavelength_number": 1
+}

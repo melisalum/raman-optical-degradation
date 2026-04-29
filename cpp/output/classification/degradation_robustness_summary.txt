@@ -1,0 +1,24 @@
+Phase 4 Classification Robustness Summary
+best_model_selected: knn
+best_model_preprocessing: preprocessed
+clean_train_accuracy: 0.927500
+clean_test_accuracy: 0.309000
+clean_test_macro_f1: 0.244030
+clean_test_weighted_f1: 0.243443
+
+warning: clean baseline test accuracy is below 0.5; verify class balance, preprocessing choices, and model capacity.
+
+degradation_rows_evaluated: 19
+best_degradation_case: wavelength_shift shift_cm=-5.0 (accuracy=0.999000)
+worst_degradation_case: noise snr=5.0 (accuracy=0.997000)
+
+engineering_interpretation:
+- Lower SNR should reduce classification accuracy as noise obscures spectral fingerprints.
+- Larger FWHM broadening should reduce class separability by smoothing diagnostic peaks.
+- Wavelength shift quantifies calibration and drift robustness.
+- Throughput-only loss can be partially mitigated by normalization, but coupling with noise can remain harmful.
+
+limitation_note:
+- Current Phase 4 degraded evaluation uses degraded spectra generated from training-order samples in Phase 3,
+  so this is a controlled robustness check and not a strict held-out degraded-test benchmark.
+- Phase 5 should evaluate degraded validation/test sets directly.

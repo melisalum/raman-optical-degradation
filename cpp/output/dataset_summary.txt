@@ -1,0 +1,7 @@
+Raman Dataset Summary
+number_of_spectra: 3000
+number_of_features: 1000
+number_of_classes: 2
+global_min_intensity: 0.000865701
+global_max_intensity: 0.159305
+class_counts: 0:2000, 1:1000

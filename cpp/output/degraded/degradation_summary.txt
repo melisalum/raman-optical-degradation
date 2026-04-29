@@ -1,0 +1,17 @@
+Phase 3 Optical Degradation Summary
+number_of_spectra_used: 3000
+number_of_features: 1000
+
+degradation_sweeps:
+  detector_noise_snr: 50, 30, 20, 10, 5
+  spectral_broadening_fwhm_cm: 2, 4, 6, 8, 10
+  wavelength_shift_cm: -5, -2, 0, 2, 5
+  throughput_fraction: 1.0, 0.75, 0.5, 0.25
+
+degradation_type_explanations:
+  detector_noise: additive Gaussian noise approximating CCD/electronics noise using a target SNR ratio.
+  broadening: Gaussian convolution approximating reduced spectral resolution and optical blur.
+  wavelength_shift: linear-interpolated axis shift approximating laser drift/calibration error (nearest-edge fill).
+  throughput_loss: multiplicative scaling approximating collection efficiency loss, misalignment, or dirty optics.
+
+engineering_note: These are engineering approximations for robustness studies, not full physical optical simulations.

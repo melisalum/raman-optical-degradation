@@ -1,0 +1,19 @@
+{
+  "model": "LinearSVC",
+  "pca": {
+    "n_components": 100,
+    "target_variance": 0.95,
+    "explained_variance": 0.6190758025809561,
+    "max_components": 100
+  },
+  "validation": {
+    "accuracy": 0.49366666666666664,
+    "macro_f1": 0.4452962314569959,
+    "weighted_f1": 0.4452962314569959
+  },
+  "test": {
+    "accuracy": 0.448,
+    "macro_f1": 0.37869227002418726,
+    "weighted_f1": 0.37869227002418726
+  }
+}

@@ -1,0 +1,8 @@
+ramanspy
+numpy
+pandas
+scikit-learn
+matplotlib
+scipy
+joblib
+tqdm

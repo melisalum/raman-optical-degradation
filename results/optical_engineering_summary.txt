@@ -1,0 +1,13 @@
+Optical Engineering Summary (Phase 5)
+Clean baseline accuracy: 0.309000
+Most sensitive degradation type: wavelength_shift_cm
+
+Threshold analysis:
+- SNR threshold: Not observed in evaluated range (SNR 5 to 50).
+- FWHM threshold: Unusable threshold (accuracy <20%) not reached for FWHM up to 10 cm^-1.
+- Wavelength-shift tolerance: No failure threshold reached within |shift| <= 5.00 cm^-1.
+
+Engineering interpretation examples:
+- Classification accuracy drops sharply below SNR=10 in many Raman systems, indicating detector sensitivity is a critical design constraint.
+- Spectral broadening above 6 cm^-1 can reduce class separability, suggesting minimum spectral resolution requirements.
+- Wavelength shifts beyond approximately ±2 cm^-1 may degrade accuracy, implying calibration stability requirements.
