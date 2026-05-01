@@ -6,65 +6,44 @@
 
 **C++/Python Raman spectroscopy pipeline for studying how optical system limitations affect spectral classification performance.**
 
-## 1. What this project does
-This project processes Raman spectroscopy data, simulates instrument-level optical degradation, and measures how these effects impact downstream classification accuracy.
+## Overview
+This project links Raman signal processing with optical-system sensitivity analysis:
+- prepares Raman datasets in Python,
+- runs dependency-free C++ preprocessing and classification,
+- simulates optical degradation effects,
+- quantifies how those effects change classification robustness.
 
 Core question:
 **How do optical system limitations affect Raman signal quality and analytical performance?**
 
-## 2. Why it matters
-Raman model accuracy is not only a machine-learning problem; it is also constrained by detector noise, optical resolution, calibration stability, and system throughput. This repository connects optical effects directly to classification outcomes.
+## Data Source and Provenance
+The dataset used here is the **RamanSPy bacteria dataset interface** (`ramanspy.datasets.bacteria`) and related split files (`X_reference.npy`, `y_reference.npy`, etc.).
 
-## 3. Pipeline overview
-1. Load and standardize local Raman datasets in Python.
-2. Export clean train/val/test CSV files for C++.
-3. Preprocess spectra in a dependency-free C++17 pipeline.
-4. Simulate optical degradations (noise, broadening, wavelength shift, throughput loss).
-5. Train/evaluate C++ classifiers (nearest centroid and kNN).
-6. Quantify robustness as degradation severity increases.
-7. Optionally ingest real Zemax/OpticStudio metrics for optical interpretation.
+- Data origin is documented by RamanSPy as the bacteria spectra from Ho et al. (2019).
+- This repository does not claim ownership of the dataset.
+- Data files are large and are typically kept local rather than versioned in Git.
 
-## 4. Key results
+## Pipeline Capability
+- Local Raman dataset loading and conversion to numerical arrays.
+- CSV export for C++ interoperability.
+- Exploratory Raman plots (class distributions, mean spectra, PCA projections).
+- C++ preprocessing and optical degradation simulation:
+  - detector noise (SNR),
+  - spectral broadening (FWHM),
+  - wavelength shift,
+  - throughput loss.
+- C++ classifier robustness testing (nearest centroid + kNN).
+- Optional Zemax/OpticStudio integration path for users with Windows + licensed OpticStudio.
+
+## Current Results (Clean Test)
 - 30-class Raman classification task.
-- kNN classifier implemented in C++.
+- Best current clean model: kNN (C++).
 - Clean test accuracy: **30.9%**.
 - Random baseline: approximately **3.3%**.
 - Macro F1: **0.244**.
 - Weighted F1: **0.243**.
 
-Important caveat:
-Current degradation robustness is a controlled experiment using generated degraded spectra. A stricter held-out degraded test split is a recommended next step.
-
-## 5. Optical degradation models
-The C++ optical simulation layer includes:
-- Detector noise / SNR loss.
-- Spectral resolution loss / peak broadening.
-- Wavelength calibration drift.
-- Optical throughput / alignment loss.
-
-These represent engineering approximations for sensitivity analysis, not full wave-optics simulation.
-
-## 6. C++ classification robustness
-The C++17 engine is dependency-free and includes:
-- CSV loading and validation.
-- Raman preprocessing (smoothing + normalization).
-- Nearest centroid classifier.
-- kNN classifier.
-- Robustness scoring across degradation sweeps.
-
-Main outputs are written to `cpp/output/classification/` and `cpp/output/degraded/`.
-
-## 7. Optional Zemax/OpticStudio integration
-The core project does **not** require Zemax.
-
-For users with Windows + licensed Ansys Zemax OpticStudio, the repository includes an optional integration path:
-- ZOS-API templates for Python and C++ export.
-- A standard optical-metrics CSV schema.
-- Ingestion scripts that map optical metrics into Raman robustness analysis.
-
-This repository does **not** claim Zemax was run by default.
-
-## 8. Repository structure
+## Repository Structure
 ```text
 raman-optical-degradation/
 ├── cpp/                         # C++ signal processing and classification
@@ -75,8 +54,15 @@ raman-optical-degradation/
 └── docs/                        # Project documentation
 ```
 
-## 9. How to run
-Build C++ pipeline:
+## Setup
+### 1. Python environment
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. C++ build
 ```bash
 mkdir -p cpp/build
 cd cpp/build
@@ -85,27 +71,71 @@ cmake --build .
 cd ../..
 ```
 
-Run C++ robustness pipeline:
+## Run Instructions
+From repository root:
+
+1. Load local Raman dataset and save processed arrays
+```bash
+python python_tools/01_load_local_dataset.py
+```
+
+2. Export C++-friendly CSVs
+```bash
+python python_tools/02_export_to_csv.py
+```
+
+3. Generate exploratory plots
+```bash
+python python_tools/03_exploratory_plots.py
+```
+
+4. Train Python reference baseline (optional)
+```bash
+python python_tools/04_reference_model.py
+```
+
+5. Run C++ preprocessing + degradation + classification robustness
 ```bash
 ./cpp/build/raman_cpp_pipeline --train-limit 6000 --test-limit 1000 --classifier knn --k 3 --run-degradation-eval true
 ```
 
-Run Python plotting/analysis:
+6. Plot robustness trends
 ```bash
 python python_tools/06_plot_classification_robustness.py
 python python_tools/07_optical_performance_analysis.py
+```
+
+7. Optional Zemax metrics ingestion (if real exported metrics exist)
+```bash
 python python_tools/07_ingest_zemax_metrics.py
 ```
 
-## 10. Current limitations
-- Controlled degradation evaluation currently relies on generated degraded spectra rather than a fully held-out degraded test split.
-- Classifiers are intentionally simple and dependency-free.
-- Optical degradation physics are simplified approximations.
-- Zemax integration is optional and template-based unless real exported metrics are provided.
+## Key Output Locations
+- C++ classification metrics: `cpp/output/classification/`
+- Degradation sweeps: `cpp/output/degraded/`
+- Figures: `results/figures/`
+- Optical interpretation summary: `results/optical_engineering_summary.txt`
 
-## 11. Next steps
-- Generate degraded validation/test sets directly for stricter robustness evaluation.
-- Add stronger classifiers while keeping the C++ baseline interpretable.
-- Expand Raman-specific preprocessing and feature engineering.
-- Integrate real Zemax exports to tighten optical-to-ML traceability.
-- Extend optical model with richer noise and instrument response behavior.
+## Limitations
+- Current degradation robustness is a controlled experiment; a strict held-out degraded test split is a recommended next step.
+- Optical degradations are engineering approximations, not full physical optical simulations.
+- Zemax integration is optional and template-based unless real OpticStudio exports are provided.
+
+## Citations
+If you use this repository, cite RamanSPy and the bacteria dataset source paper.
+
+1. RamanSPy software paper:
+   - Georgiev, D.; Pedersen, S. V.; Xie, R.; Fernández-Galiana, Á.; Stevens, M. M.; Barahona, M.
+   - *RamanSPy: An open-source Python package for integrative Raman spectroscopy data analysis.*
+   - **Analytical Chemistry** 2024, 96(21), 8492-8500.
+   - DOI: `10.1021/acs.analchem.4c00383`
+
+2. Bacteria dataset source:
+   - Ho, C. S.; Jean, N.; Hogan, C. A.; et al.
+   - *Rapid identification of pathogenic bacteria using Raman spectroscopy and deep learning.*
+   - **Nature Communications** 2019, 10, 4927.
+   - DOI: `10.1038/s41467-019-12898-9`
+
+## Source Links
+- RamanSPy documentation: [https://ramanspy.readthedocs.io/](https://ramanspy.readthedocs.io/)
+- RamanSPy bacteria dataset docs: [https://ramanspy.readthedocs.io/en/latest/datasets.html](https://ramanspy.readthedocs.io/en/latest/datasets.html)
